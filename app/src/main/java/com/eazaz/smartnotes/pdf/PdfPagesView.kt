@@ -42,7 +42,7 @@ import kotlin.math.sin
  * Annotation tools. HIGHLIGHTER and TEXT leave the page free to scroll and zoom;
  * PEN, ERASER and SHAPE lock it (two fingers still move it).
  */
-enum class PdfTool { NONE, HIGHLIGHTER, PEN, ERASER, TEXT, SHAPE }
+enum class PdfTool { NONE, SELECT, HIGHLIGHTER, PEN, ERASER, TEXT, SHAPE }
 
 /**
  * A mark on a page. Coordinates are relative to the page *width* (x 0..1, y 0..height/width).

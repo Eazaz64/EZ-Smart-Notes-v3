@@ -61,6 +61,7 @@ import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.NearMe
 import androidx.compose.material.icons.outlined.NorthEast
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Search
@@ -125,8 +126,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /**
- * EZ Smart Notes' own PDF reader, used on phones where Google's PDF viewer can't run
- * (for example phones without Google Play system updates).
+ * EZ Smart Notes' PDF reader (works on every phone).
  * A floating tool bar (drag it to either side) holds highlighter, pen, eraser, text, pictures and shapes.
  */
 class PdfReaderActivity : AppCompatActivity() {
@@ -382,6 +382,7 @@ class PdfReaderActivity : AppCompatActivity() {
         var hint by remember { mutableStateOf<Int?>(null) }
         LaunchedEffect(tool) {
             hint = when (tool) {
+                PdfTool.SELECT -> R.string.pdf_hold_select
                 PdfTool.HIGHLIGHTER -> R.string.pdf_hold_drag
                 PdfTool.PEN, PdfTool.ERASER, PdfTool.SHAPE -> R.string.pdf_page_locked
                 PdfTool.TEXT -> R.string.pdf_add_text
@@ -475,12 +476,12 @@ class PdfReaderActivity : AppCompatActivity() {
         }
 
         val toolIndex = when {
-            imageMenu -> 5
+            imageMenu -> 6
             else -> when (tool) {
-                PdfTool.HIGHLIGHTER -> 0; PdfTool.PEN -> 1; PdfTool.ERASER -> 2; PdfTool.TEXT -> 3; PdfTool.SHAPE -> 5; else -> 0
+                PdfTool.SELECT -> 0; PdfTool.HIGHLIGHTER -> 1; PdfTool.PEN -> 2; PdfTool.ERASER -> 3; PdfTool.TEXT -> 4; PdfTool.SHAPE -> 6; else -> 0
             }
         }
-        val showFly = selected != null || imageMenu || (flyout && tool != PdfTool.ERASER)
+        val showFly = selected != null || imageMenu || (flyout && tool != PdfTool.ERASER && tool != PdfTool.SELECT)
         if (showFly) {
             val step = with(density) { 40.dp.toPx() }
             val fy = (y + with(density) { 22.dp.toPx() } + toolIndex * step).coerceIn(edge, max(edge, maxH - with(density) { 120.dp.toPx() }))
@@ -519,6 +520,7 @@ class PdfReaderActivity : AppCompatActivity() {
                         }
                     },
                 ) { Icon(Icons.Outlined.DragHandle, stringResource(R.string.pdf_move_tools), tint = ez.muted, modifier = Modifier.size(18.dp)) }
+                ToolIcon(Icons.Outlined.NearMe, R.string.tool_select, tool == PdfTool.SELECT) { pick(PdfTool.SELECT) }
                 ToolIcon(Icons.Outlined.Highlight, R.string.tool_highlighter, tool == PdfTool.HIGHLIGHTER) { pick(PdfTool.HIGHLIGHTER) }
                 ToolIcon(Icons.Outlined.Create, R.string.tool_pen, tool == PdfTool.PEN) { pick(PdfTool.PEN) }
                 ToolIcon(Icons.Outlined.CleaningServices, R.string.tool_eraser, tool == PdfTool.ERASER) { pick(PdfTool.ERASER) }
@@ -557,7 +559,7 @@ class PdfReaderActivity : AppCompatActivity() {
         imageMenu = false
         if (tool == t) { flyout = !flyout; return }
         tool = t
-        flyout = t != PdfTool.ERASER
+        flyout = t != PdfTool.ERASER && t != PdfTool.SELECT
         applyTool()
     }
 
@@ -875,6 +877,10 @@ class PdfReaderActivity : AppCompatActivity() {
         private val PENS = listOf(Color(0xFF1F1F1F), Color(0xFFE03131), Color(0xFF1971C2), Color(0xFF2F9E44), Color(0xFFF08C00))
         private val HIGHLIGHTS = listOf(Color(0xFFFFD43B), Color(0xFF69DB7C), Color(0xFFFF8CC6), Color(0xFF74C0FC), Color(0xFFFFA94D))
         private val SIZES = listOf(1f, 2f, 3.5f)
+
+        fun open(context: Context, uri: Uri, name: String, folder: String) {
+            context.startActivity(launchIntent(context, uri, name, folder))
+        }
 
         fun launchIntent(context: Context, uri: Uri, name: String, folder: String) =
             Intent(context, PdfReaderActivity::class.java)

@@ -23,9 +23,9 @@
 
         <!-- PDF reader & annotator; also "Open with EZ Smart Notes" for PDFs from other apps -->
         <activity
-            android:name=".PdfViewerActivity"
+            android:name=".PdfReaderActivity"
             android:exported="true"
-            android:theme="@style/Theme.SmartNotes.Pdf"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -33,13 +33,6 @@
                 <data android:mimeType="application/pdf" />
             </intent-filter>
         </activity>
-
-        <!-- Built-in PDF reader for phones where Google's viewer can't run -->
-        <activity
-            android:name=".PdfReaderActivity"
-            android:exported="false"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
-            android:windowSoftInputMode="adjustResize" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

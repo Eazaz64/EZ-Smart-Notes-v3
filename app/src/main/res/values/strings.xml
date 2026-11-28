@@ -172,7 +172,7 @@
     <string name="help10_title">Text, move and resize</string>
     <string name="help10_body">In drawing, mark-up and PDFs: the Text tool puts a text box where you tap (choose S, M, L and bold). The Select tool picks a shape, line or text: drag to move it, pull the blue corner to resize, tap a colour to recolour, or use Duplicate and Delete.</string>
     <string name="help11_title">PDFs</string>
-    <string name="help11_body">Open the PDFs tab on Home and tap Add folder to choose a folder once, then open any PDF. Scroll smoothly, pinch or double-tap to zoom, and drag the bar on the right to jump through long PDFs. The tool bar floats on the side: drag its top handle to move it, › hides it. The highlighter is on by default: swipe to scroll, or press and hold on text and drag to highlight it, then Copy or Remove. The pen, eraser and shapes lock the page (two fingers move it). Text: tap the page to add a text box. Picture: add from the gallery or camera. Tap a text box, picture or shape to move it, resize it with the blue dot, or change and delete it. ✓ saves everything into the same PDF. The moon button switches dark and light theme.</string>
+    <string name="help11_body">Open the PDFs tab on Home and tap Add folder to choose a folder once, then open any PDF. Scroll smoothly, pinch or double-tap to zoom, and drag the bar on the right to jump through long PDFs. The tool bar floats on the side: drag its top handle to move it, › hides it. The highlighter is on by default: swipe to scroll, or press and hold on text and drag to highlight it, then Copy or Remove. The Select tool (arrow) selects text with blue handles to copy it without highlighting. The pen, eraser and shapes lock the page (two fingers move it). Text: tap the page to add a text box. Picture: add from the gallery or camera. Tap a text box, picture or shape to move it, resize it with the blue dot, or change and delete it. ✓ saves everything into the same PDF. The moon button switches dark and light theme.</string>
     <string name="page_text">Text on this page</string>
     <string name="copy_all">Copy all</string>
     <string name="copied">Copied</string>
@@ -215,4 +215,5 @@
     <string name="ok">OK</string>
     <string name="pdf_hide_tools">Hide tools</string>
     <string name="pdf_move_tools">Drag to move</string>
+    <string name="pdf_hold_select">Press and hold on text to select it, then drag the blue handles</string>
 </resources>

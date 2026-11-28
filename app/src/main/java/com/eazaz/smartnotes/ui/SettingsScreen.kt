@@ -101,44 +101,6 @@ fun SettingsScreen(settings: CalcSettings, vm: NotesViewModel, onBack: () -> Uni
             modifier = Modifier.padding(horizontal = 8.dp),
         )
 
-        val context = androidx.compose.ui.platform.LocalContext.current
-        Card {
-            CardTitle(stringResource(R.string.theme))
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                modifier = Modifier.fillMaxWidth().background(ez.soft, RoundedCornerShape(14.dp)).padding(4.dp),
-            ) {
-                listOf(
-                    com.eazaz.smartnotes.ui.theme.ThemePref.LIGHT to R.string.theme_light,
-                    com.eazaz.smartnotes.ui.theme.ThemePref.DARK to R.string.theme_dark,
-                    com.eazaz.smartnotes.ui.theme.ThemePref.SYSTEM to R.string.theme_system,
-                ).forEach { (m, label) ->
-                    val sel = com.eazaz.smartnotes.ui.theme.ThemePref.mode == m
-                    Surface(
-                        onClick = { com.eazaz.smartnotes.ui.theme.ThemePref.setMode(context, m) },
-                        shape = RoundedCornerShape(11.dp),
-                        color = if (sel) ez.ink else Color.Transparent,
-                        contentColor = if (sel) ez.onInk else ez.ink,
-                        modifier = Modifier.weight(1f).height(40.dp),
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(stringResource(label), fontSize = 14.sp, fontWeight = if (sel) FontWeight.SemiBold else FontWeight.Normal)
-                        }
-                    }
-                }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.pdf_dark_pages), fontSize = 14.sp, color = ez.ink)
-                    Text(stringResource(R.string.pdf_dark_pages_desc), fontSize = 12.5.sp, color = ez.muted)
-                }
-                androidx.compose.material3.Switch(
-                    checked = com.eazaz.smartnotes.ui.theme.ThemePref.darkPages,
-                    onCheckedChange = { com.eazaz.smartnotes.ui.theme.ThemePref.setDarkPages(context, it) },
-                )
-            }
-        }
-
         Card {
             CardTitle(stringResource(R.string.default_mode))
             Row(

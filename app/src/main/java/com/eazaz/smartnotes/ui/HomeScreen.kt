@@ -51,6 +51,7 @@ import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Label
+import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Menu
@@ -132,6 +133,7 @@ fun HomeScreen(
     var query by rememberSaveable { mutableStateOf("") }
     var showLabelEditor by remember { mutableStateOf(false) }
     var showLanguage by remember { mutableStateOf(false) }
+    var showTheme by remember { mutableStateOf(false) }
     var showEmptyTrash by remember { mutableStateOf(false) }
     var trashDialogNote by remember { mutableStateOf<Note?>(null) }
     var showImageMenu by remember { mutableStateOf(false) }
@@ -266,6 +268,10 @@ fun HomeScreen(
                     DrawerItem(Icons.Outlined.Calculate, stringResource(R.string.calculation), false) {
                         scope.launch { drawerState.close() }
                         onOpenSettings()
+                    }
+                    DrawerItem(Icons.Outlined.DarkMode, stringResource(R.string.theme), false) {
+                        showTheme = true
+                        scope.launch { drawerState.close() }
                     }
                     DrawerItem(Icons.Outlined.Language, stringResource(R.string.language), false) {
                         showLanguage = true
@@ -414,6 +420,7 @@ fun HomeScreen(
 
     if (showLabelEditor) LabelEditorDialog(data.labels, vm) { showLabelEditor = false }
     if (showLanguage) LanguageDialog { showLanguage = false }
+    if (showTheme) ThemeDialog { showTheme = false }
     if (showEmptyTrash) {
         AlertDialog(
             onDismissRequest = { showEmptyTrash = false },
@@ -606,5 +613,48 @@ private fun LanguageDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+    )
+}
+
+@Composable
+private fun ThemeDialog(onDismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val options = listOf(
+        com.eazaz.smartnotes.ui.theme.ThemePref.LIGHT to stringResource(R.string.theme_light),
+        com.eazaz.smartnotes.ui.theme.ThemePref.DARK to stringResource(R.string.theme_dark),
+        com.eazaz.smartnotes.ui.theme.ThemePref.SYSTEM to stringResource(R.string.theme_system),
+    )
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.theme)) },
+        text = {
+            Column {
+                options.forEach { (mode, name) ->
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { com.eazaz.smartnotes.ui.theme.ThemePref.setMode(context, mode) }
+                            .padding(vertical = 4.dp),
+                    ) {
+                        RadioButton(selected = com.eazaz.smartnotes.ui.theme.ThemePref.mode == mode, onClick = null)
+                        Spacer(Modifier.width(12.dp))
+                        Text(name)
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.pdf_dark_pages))
+                        Text(stringResource(R.string.pdf_dark_pages_desc), fontSize = 12.sp, color = com.eazaz.smartnotes.ui.theme.Ez.colors.muted)
+                    }
+                    androidx.compose.material3.Switch(
+                        checked = com.eazaz.smartnotes.ui.theme.ThemePref.darkPages,
+                        onCheckedChange = { com.eazaz.smartnotes.ui.theme.ThemePref.setDarkPages(context, it) },
+                    )
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.done)) } },
     )
 }

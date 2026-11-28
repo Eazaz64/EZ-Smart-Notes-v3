@@ -207,7 +207,7 @@ private fun App(vm: NotesViewModel) {
                 onOpenSettings = { showSettings = true },
                 onOpenHelp = { showHelp = true },
                 pdfStore = pdfStore,
-                onOpenPdf = { uri, name, folder -> PdfViewerActivity.open(context, uri, name, folder) },
+                onOpenPdf = { uri, name, folder -> PdfReaderActivity.open(context, uri, name, folder) },
             )
         }
     }

@@ -18,7 +18,7 @@ data class RecentPdf(val uri: String, val name: String, val page: Int, val time:
  * PDFs live in the user's own folders. The user picks folders once (Android asks for permission);
  * the app remembers them, lists sub-folders and PDFs, and keeps a list of recently opened files.
  *
- * Reading and annotating happen in [com.eazaz.smartnotes.PdfViewerActivity].
+ * Reading and annotating happen in [com.eazaz.smartnotes.PdfReaderActivity].
  */
 class PdfStore(context: Context) {
     private val app = context.applicationContext

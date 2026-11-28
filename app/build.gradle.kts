@@ -7,15 +7,13 @@ plugins {
 android {
     namespace = "com.eazaz.smartnotes"
     compileSdk = 36
-    // Jetpack PDF needs Android SDK extension 19 at compile time
-    compileSdkExtension = 19
 
     defaultConfig {
         applicationId = "com.eazaz.smartnotes"
         minSdk = 28
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 4
+        versionName = "2.2"
     }
 
     buildTypes {
@@ -56,10 +54,6 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("androidx.documentfile:documentfile:1.0.1")
-    // Google's PDF viewer: smooth scrolling, zoom, text selection, search, pen/highlighter annotations
-    implementation("androidx.pdf:pdf-viewer-fragment:1.0.0-beta01")
-    implementation("androidx.pdf:pdf-ink:1.0.0-beta01")
-    implementation("com.google.android.material:material:1.12.0")
     // Built-in reader: page text for selection/search, and saving marks into the PDF
     implementation("com.tom-roush:pdfbox-android:2.0.27.0")
     // Offline text recognition for "Grab text" (bundled model, no download needed)
